@@ -18,3 +18,8 @@ If you want to learn more about creating good readme files then refer the follow
 - [ASP.NET Core](https://github.com/aspnet/Home)
 - [Visual Studio Code](https://github.com/Microsoft/vscode)
 - [Chakra Core](https://github.com/Microsoft/ChakraCore)
+
+<!-- export ARM_CLIENT_ID=eff18aa0-7938-402d-a14b-fb5f66aa8425
+export ARM_CLIENT_SECRETS=y~O8Q~P9t2e3XySVrlIOP4md8mR3EET9ZrDubbaL
+export ARM_TENANT_ID=69911062-6d5d-4a90-a462-17170ed1139f
+export ARM_SUBSCRIPTION_ID=f50e2678-92f1-4981-82d2-1c5f98d70297 -->
