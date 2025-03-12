@@ -74,12 +74,12 @@ variable "deflow_key_vault_sku_name" {
 variable "devflow_key_vault_key_permissions" {
   type = list(string)
   description = "key permissions"
-  default = [ "Get", "List" ]
+  default = [ "Get", "List", "Create" ]
 }
 variable "devflow_key_vault_secret_permissions" {
   type = list(string)
   description = "secret permissions"
-  default = [ "Get", "List" ]
+  default = [ "Get", "List", "Set"]
 }
 variable "subscription_id" {
   type = string
