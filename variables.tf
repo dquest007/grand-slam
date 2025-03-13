@@ -96,7 +96,7 @@ variable "container_name" {
 }
 variable "key" {
     type = string
-    default = "jc4eNij1eIXB7Q0W2Ox1j6kFPvD6UwqkPQ5GTU7nfS2L9flIOZkuK8t0cYe1tFEUmNEEVZ58LtDK+AStn9iixQ=="
+    default = "group10.tfstate"
   
 }
 variable "deflow_app_service_plan_name" {
