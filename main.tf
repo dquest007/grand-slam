@@ -60,5 +60,7 @@ resource "azurerm_windows_web_app" "tech-integration-web-app" {
 
   app_settings = {
     "WEBSITE_RUN_FROM_PACKAGE" = "1"
+    "ASPNETCORE_ENVIRONMENT" = "Development"
+    "ASPNETCORE_HOSTINGSTARTUPASSEMBLIES" = "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation"
   }
 }
