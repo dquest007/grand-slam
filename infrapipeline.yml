@@ -36,7 +36,7 @@ stages:
           terraform init \
           -backend-config="storage_account_name=blacktechinfra10" \
           -backend-config="container_name=group10container" \
-          -backend-config="key=jc4eNij1eIXB7Q0W2Ox1j6kFPvD6UwqkPQ5GTU7nfS2L9flIOZkuK8t0cYe1tFEUmNEEVZ58LtDK+AStn9iixQ==" \
+          -backend-config="key=group10.tfstate" \
           -backend-config="resource_group_name=group10-infra-storage-rg" \
           -backend-config="subscription_id=$(ARM_SUBSCRIPTION_ID)" \
           -backend-config="client_id=$(ARM_CLIENT_ID)" \
