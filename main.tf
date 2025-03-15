@@ -31,14 +31,14 @@ resource "azurerm_key_vault" "devflow_key_vault" {
   purge_protection_enabled      = var.devflow_purge_protection_enabled
   sku_name                      = var.deflow_key_vault_sku_name
 }
-resource "azurerm_key_vault_access_policy" "devflow_key_vault_access_policy" {
-  depends_on                    = [ azurerm_key_vault.devflow_key_vault ]
-  key_vault_id                  = azurerm_key_vault.devflow_key_vault.id
-  tenant_id                     = data.azurerm_client_config.devflow_client_config.tenant_id
-  object_id                     = data.azurerm_client_config.devflow_client_config.object_id
-  key_permissions               = var.devflow_key_vault_key_permissions
-  secret_permissions            = var.devflow_key_vault_secret_permissions
-}
+# resource "azurerm_key_vault_access_policy" "devflow_key_vault_access_policy" {
+#   depends_on                    = [ azurerm_key_vault.devflow_key_vault ]
+#   key_vault_id                  = azurerm_key_vault.devflow_key_vault.id
+#   tenant_id                     = data.azurerm_client_config.devflow_client_config.tenant_id
+#   object_id                     = data.azurerm_client_config.devflow_client_config.object_id
+#   key_permissions               = var.devflow_key_vault_key_permissions
+#   secret_permissions            = var.devflow_key_vault_secret_permissions
+# }
 resource "azurerm_service_plan" "devflow-service-plan" {
   depends_on                    = [ azurerm_resource_group.devflow_resource_group ]
   name                          = var.deflow_app_service_plan_name
