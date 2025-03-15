@@ -119,3 +119,22 @@ variable "devflow_app_service_plan_sku_name" {
   description = "deflow app service plan os type"
   default = "F1"
 }
+
+# mssql server firewall rule variables
+variable "devflow_mssql_server_firewall_rule_name" {
+  type = string
+  description = "Name of mssql server firewall rule name"
+  default = "AllowAzureServices"
+}
+
+variable "devflow_mssql_server_firewall_start_ip_address" {
+  type = string
+  description = "mssql server start ip address"
+  default = "0.0.0.0"
+}
+
+variable "devflow_mssql_server_firewall_end_ip_address" {
+  type = string
+  description = "mssql server end ip address"
+  default = "0.0.0.0"
+}
