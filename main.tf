@@ -65,6 +65,7 @@ resource "azurerm_windows_web_app" "tech-integration-web-app" {
     "WEBSITE_RUN_FROM_PACKAGE" = "1"
     "ASPNETCORE_ENVIRONMENT" = "Development"
     "ASPNETCORE_HOSTINGSTARTUPASSEMBLIES" = "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation"
+    "KeyVaultUrl": "${azurerm_key_vault.devflow_key_vault.vault_uri}"
   }
 }
 
