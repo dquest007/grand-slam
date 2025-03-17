@@ -31,14 +31,14 @@ resource "azurerm_key_vault" "devflow_key_vault" {
   purge_protection_enabled      = var.devflow_purge_protection_enabled
   sku_name                      = var.deflow_key_vault_sku_name
 }
-# resource "azurerm_key_vault_access_policy" "devflow_key_vault_access_policy" {
-#   depends_on                    = [ azurerm_key_vault.devflow_key_vault ]
-#   key_vault_id                  = azurerm_key_vault.devflow_key_vault.id
-#   tenant_id                     = data.azurerm_client_config.devflow_client_config.tenant_id
-#   object_id                     = data.azurerm_client_config.devflow_client_config.object_id
-#   key_permissions               = var.devflow_key_vault_key_permissions
-#   secret_permissions            = var.devflow_key_vault_secret_permissions
-# }
+resource "azurerm_key_vault_access_policy" "devflow_key_vault_access_policy" {
+  depends_on                    = [ azurerm_key_vault.devflow_key_vault ]
+  key_vault_id                  = azurerm_key_vault.devflow_key_vault.id
+  tenant_id                     = data.azurerm_client_config.devflow_client_config.tenant_id
+  object_id                     = data.azurerm_client_config.devflow_client_config.object_id
+  key_permissions               = var.devflow_key_vault_key_permissions
+  secret_permissions            = var.devflow_key_vault_secret_permissions
+}
 resource "azurerm_service_plan" "devflow-service-plan" {
   depends_on                    = [ azurerm_resource_group.devflow_resource_group ]
   name                          = var.deflow_app_service_plan_name
@@ -63,7 +63,7 @@ resource "azurerm_windows_web_app" "tech-integration-web-app" {
 
   app_settings = {
     "WEBSITE_RUN_FROM_PACKAGE" = "1"
-    "ASPNETCORE_ENVIRONMENT" = "Development"
+    "ASPNETCORE_ENVIRONMENT" = "Production"
     "ASPNETCORE_HOSTINGSTARTUPASSEMBLIES" = "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation"
     "KeyVaultUrl": "${azurerm_key_vault.devflow_key_vault.vault_uri}"
   }
@@ -75,4 +75,12 @@ resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
   server_id        = azurerm_mssql_server.devflow_mssql_server.id
   start_ip_address = var.devflow_mssql_server_firewall_start_ip_address
   end_ip_address   = var.devflow_mssql_server_firewall_end_ip_address
+}
+resource "azurerm_key_vault_access_policy" "devflow_key_vault_access_policy_appservice" {
+  depends_on                    = [ azurerm_key_vault.devflow_key_vault, azurerm_windows_web_app.tech-integration-web-app ]
+  key_vault_id                  = azurerm_key_vault.devflow_key_vault.id
+  tenant_id                     = data.azurerm_client_config.devflow_client_config.tenant_id
+  object_id                     = azurerm_windows_web_app.tech-integration-web-app.identity[0].principal_id
+  key_permissions               = var.devflow_key_vault_key_permissions
+  secret_permissions            = var.devflow_key_vault_secret_permissions
 }
