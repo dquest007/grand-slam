@@ -57,6 +57,9 @@ resource "azurerm_windows_web_app" "tech-integration-web-app" {
   site_config {
     always_on = false
   }
+  identity {
+    type = "SystemAssigned"
+  }
 
   app_settings = {
     "WEBSITE_RUN_FROM_PACKAGE" = "1"
