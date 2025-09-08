@@ -99,7 +99,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: terraform apply -var subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }} -auto-approve
 
-      # To destroy instead, comment the apply step above and uncomment below:
-      # - name: Terraform Destroy (on main)
-      #   if: github.ref == 'refs/heads/main'
-      #   run: terraform destroy -var subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }} -auto-approve
+    # To destroy instead, comment the apply step above and uncomment below:
+    # - name: Terraform Destroy (on main)
+    #   if: github.ref == 'refs/heads/main'
+    #   run: terraform destroy -var subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }} -auto-approve
